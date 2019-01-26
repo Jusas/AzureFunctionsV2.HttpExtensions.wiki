@@ -34,7 +34,20 @@ the HttpExtensions as they would with ASP.NET.
 
 ## Caveats
 
-Due to technical constraints the usage of the generic HttpParam<T> value holder class is an unfortunate necessity.
+Due to technical constraints the usage of the generic HttpParam<T> value holder class is an unfortunate necessity;
+
+```C#
+[FunctionName("QueryParametersDemo1")]
+        public static async Task<IActionResult> QueryParametersDemo1(
+            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "query-basics")] HttpRequest req,
+            [HttpQuery(Required = true)]HttpParam<string> someString,
+            [HttpQuery(Name = "anotherString")]HttpParam<string> yetAnother,
+            [HttpQuery]HttpParam<BodyParameters.MyObject> myObject,
+            [HttpQuery]HttpParam<long[]> numberArray,
+            [HttpQuery]HttpParam<List<string>> stringList,
+            ILogger log)
+```
+
 All HTTP request parameters that are present (with the exception of route params) in the Function signature must
 be of the type HttpParam<T> due to the inability to access the HttpRequest during parameter binding. Hence we are
 forced to delay the actual parameter value assignment to post-bind time using the FunctionFilter, and at this point

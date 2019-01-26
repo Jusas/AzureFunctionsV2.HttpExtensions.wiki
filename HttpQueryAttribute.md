@@ -20,7 +20,7 @@ public static async Task<IActionResult> QueryParametersDemo1(
     [HttpTrigger(AuthorizationLevel.Function, "get", Route = "query-basics")] HttpRequest req,
     [HttpQuery(Required = true)]HttpParam<string> someString,
     [HttpQuery(Name = "anotherString")]HttpParam<string> yetAnother,
-    [HttpQuery]HttpParam<BodyParameters.MyObject> myObject,
+    [HttpQuery]HttpParam<MyObject> myObject,
     [HttpQuery]HttpParam<long[]> numberArray,
     [HttpQuery]HttpParam<List<string>> stringList,
     ILogger log)

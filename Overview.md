@@ -25,7 +25,7 @@ code you need to write inside your Functions.
 ## Important considerations
 
 The decision to not fully imitate ASP.NET was consciously made because of all the difficulties or even
-impossibilities concerning the idea. Hence why none of the ASP.NET attributes were not used. Different naming
+impossibilities concerning the idea. Hence why none of the ASP.NET attributes were used. Different naming
 was deliberately used for the attributes to not accidentally mix/confuse them with the ASP.NET attributes 
 (eg. HttpQuery vs FromQuery).
 

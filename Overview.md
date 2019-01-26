@@ -1,1 +1,43 @@
-Overview
+# Overview
+
+The purpose of this library is to extend the features provided by HTTP triggered Azure Functions.
+The HttpTrigger provided by the Azure Functions SDK is a rather simple interface, designed as
+the name implies to provide a Function triggering method via HTTP requests. However due to the
+"pay for what you run" nature of Consumption Plan based Functions the idea of using the Functions
+as a fully fledged Web API is tempting. Unfortunately the feature set you get out of the box from the SDK,
+namely the HttpTrigger, doesn't provide you with much of a WebAPI-like toolset to work with. The
+HttpExtensions project was a direct consequence of this, created with the idea of filling this gap
+in functionality.
+
+## Features
+
+The library addresses these issues by trying to provide a ASP.NET controller-like behaviour, namely:
+
+- Enables you to define Function signatures similar to ASP.NET Controller conventions
+- Automatically deserializes objects, lists and arrays, supporting JSON and XML content out of the box
+- Provides basic input validation via JSON deserializer
+- Provides an exception filter, allowing more control over responses
+- Allows overriding default deserialization methods and exception handling with custom behaviour
+
+In essence, the aim is to bring you a more ASP.NET like development experience and to reduce the boiler plate
+code you need to write inside your Functions.
+
+## Important considerations
+
+The decision to not fully imitate ASP.NET was consciously made because of all the difficulties or even
+impossibilities concerning the idea. Hence why none of the ASP.NET attributes were not used. Different naming
+was deliberately used for the attributes to not accidentally mix/confuse them with the ASP.NET attributes 
+(eg. HttpQuery vs FromQuery).
+
+While we do want a quite ASP.NET like workflow, assumptions should not be made that things work the same way when using
+the HttpExtensions as they would with ASP.NET.
+
+## Caveats
+
+Due to technical constraints the usage of the generic HttpParam<T> value holder class is an unfortunate necessity.
+All HTTP request parameters that are present (with the exception of route params) in the Function signature must
+be of the type HttpParam<T> due to the inability to access the HttpRequest during parameter binding. Hence we are
+forced to delay the actual parameter value assignment to post-bind time using the FunctionFilter, and at this point
+we are able to access both the HttpRequest and all other arguments - but since the parameter binding has already been
+performed we're unable to actually change the actual parameters, unless of course they're instances of value holders
+(HttpParam<T>) in which case we can then assign to the value within them.

@@ -1,0 +1,3 @@
+# HttpRequestStore
+
+The HttpRequestStore (implementing `IHttpRequestStore`) is a service that is used to store HttpRequests so that they can be accessed in places where the request is normally not available. Requests are stored for the duration of the Function invocation and the service is also available via dependency injection in implementations of the interfaces that allow overriding default functionality ([[IHttpExceptionHandler|IHttpExceptionHandler]], [[IHttpParamValueDeserializer|IHttpParamValueDeserializer]], [[IHttpResponseErrorFormatter|IHttpResponseErrorFormatter]]).

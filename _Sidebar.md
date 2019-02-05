@@ -1,6 +1,7 @@
 Table of contents
 
 - [[Overview|Overview]]
+- [[Authentication and authorization|Authentication-and-authorization]]
 - HttpParam Attributes
   - [[HttpBodyAttribute]]
   - [[HttpFormAttribute]]

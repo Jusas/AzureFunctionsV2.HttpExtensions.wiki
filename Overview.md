@@ -16,6 +16,8 @@ The library addresses these issues by trying to provide a ASP.NET controller-lik
 - Enables you to define Function signatures similar to ASP.NET Controller conventions
 - Automatically deserializes objects, lists and arrays, supporting JSON and XML content out of the box
 - Provides basic input validation via JSON deserializer
+- Provides JWT based authentication/authorization with attributes
+- Allows custom implementation of JWT authorization
 - Provides an exception filter, allowing more control over responses
 - Allows overriding default deserialization methods and exception handling with custom behaviour
 

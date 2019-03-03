@@ -26,7 +26,7 @@ If either step is missing, the exception handling will not be applied.
 The job of an exception handler is to basically convert an `Exception` to an `IActionResult`, and it's provided
 the `Exception` as well as the `HttpRequest` to work with.
 
-By default the `DefaultHttpExceptionHandler` class handles all exceptions. This class contains
+By default the [DefaultHttpExceptionHandler](../../blob/master/src/AzureFunctionsV2.HttpExtensions/Infrastructure/DefaultHttpExceptionHandler.cs) class handles all exceptions. This class contains
 the basic exception handling code that returns 400, 401, 403 and 500 errors, simply handling the different HttpExtensions 
 Exceptions and for anything else returning a generic 500 error.
 

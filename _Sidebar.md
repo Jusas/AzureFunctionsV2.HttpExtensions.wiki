@@ -11,7 +11,6 @@ Table of contents
 - [[Classes and interfaces overview|Classes]]
   - Implementable interfaces
     - [[IHttpExceptionHandler|IHttpExceptionHandler]]
-    - [[IHttpResponseErrorFormatter|IHttpResponseErrorFormatter]]
     - [[IHttpParamValueDeserializer|IHttpParamValueDeserializer]]
   - Infrastructure classes
     - [[HttpParam|HttpParam]]

@@ -2,6 +2,7 @@ Table of contents
 
 - [[Overview|Overview]]
 - [[Authentication and authorization|Authentication-and-authorization]]
+- [[Exception handling|Exceptions]]
 - HttpParam Attributes
   - [[HttpBodyAttribute]]
   - [[HttpFormAttribute]]

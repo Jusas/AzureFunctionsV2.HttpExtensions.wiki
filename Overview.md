@@ -9,6 +9,9 @@ namely the HttpTrigger, doesn't provide you with much of a WebAPI-like toolset t
 HttpExtensions project was a direct consequence of this, created with the idea of filling this gap
 in functionality.
 
+Also, __Swagger compatible!__ See [NSwag.AzureFunctionsV2](https://github.com/Jusas/NSwag.AzureFunctionsV2)
+for more information.
+
 ## Features
 
 The library addresses these issues by trying to provide a ASP.NET controller-like behaviour, namely:
@@ -33,6 +36,32 @@ was deliberately used for the attributes to not accidentally mix/confuse them wi
 
 While we do want a quite ASP.NET like workflow, assumptions should not be made that things work the same way when using
 the HttpExtensions as they would with ASP.NET.
+
+## Getting started
+
+Install the Nuget package from Visual Studio or via the package manager:
+
+```
+PM> Install-Package AzureFunctionsV2.HttpExtensions
+```
+
+Additionally if you want to enable the Exception Filter (optional component), you'll need to install the Fody Nuget package:
+
+```
+PM> Install-Package Fody
+```
+
+...and also you'll need to make sure the Fody addin `AzureFunctionsV2.HttpExtensions` gets loaded by adding `FodyWeavers.xml` to your project root with the following content:
+
+```XML
+<?xml version="1.0" encoding="utf-8" ?>
+<Weavers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="FodyWeavers.xsd">
+  <AzureFunctionsV2.HttpExtensions />
+</Weavers>
+```
+
+Finally if you're using authentication you'll need to configure your auth
+settings - you can read about this in the [[Authentication and authorization|Authentication-and-authorization]] page.
 
 ## Caveats
 

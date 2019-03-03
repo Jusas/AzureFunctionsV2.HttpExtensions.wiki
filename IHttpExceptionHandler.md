@@ -1,7 +1,12 @@
 # IHttpExceptionHandler
 
 The interface of the Exception Handler.
-Implement this interface if you require a more sophisticated method for exception handling. The default implementation simply calls the registered [[IHttpResponseErrorFormatter|IHttpResponseErrorFormatter]] implementation to write a proper error response.
+Implement this interface if you need to override default exception handling. The default implementation `DefaultHttpExceptionHandler` contains the basic exception handling code
+that returns 400, 401, 403 and 500 errors, simply handling the different HttpExtensions 
+Exceptions and for anything else returning a generic 500 error.
+
+The `DefaultHttpExceptionHandler` methods are virtual so you may override or
+supplement them as you like.
 
 To override the default handler you should register your implementation in the dependency injection provider, specifically to replace the default implementation. In practise you need to add the following line to your Function App startup code:
 

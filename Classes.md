@@ -12,7 +12,6 @@ Some classes and interfaces that are notable.
 ## Interfaces for overriding default implementation
 
 - [[IHttpExceptionHandler|IHttpExceptionHandler]]
-- [[IHttpResponseErrorFormatter|IHttpResponseErrorFormatter]]
 - [[IHttpParamValueDeserializer|IHttpParamValueDeserializer]]
 
 ## Infrastructure related

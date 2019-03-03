@@ -7,7 +7,7 @@ you to add the __Fody__ (at the time of writing, v4.0.2) Nuget package to your p
 PM> Install-Package Fody
 ```
 
-And then, create the FodyWeavers.xml to your project root if it doesn't exist yet, with
+And then, either compile your project once (Fody will detect the HttpExtensions weaver and generate the file for you), or create the FodyWeavers.xml manually to your project root if it doesn't exist yet, with
 the following content:
 
 ```XML
@@ -128,4 +128,33 @@ public static async Task<IActionResult> AuthTest1(
 }
 ```
 
-This of course, is the simplified version; in reality there's a bit more to it as we're touching the compiler generated code. The description of the [AsyncErrorHandler](https://github.com/Fody/AsyncErrorHandler) Fody AddIn explains it quite well. The process is almost the same, except we inject method calls to the beginning of a Function and we replace the SetException() call with the exception handler call and a SetResult() call after that.
+When you compile the code, you'll bee seeing output such as:
+
+```
+2>Target FodyTarget:
+2>    Fody: Fody (version 4.0.2.0 @ file:///C:/Users/x/.nuget/packages/fody/4.0.2/netclassictask/Fody.dll) Executing
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Executing Weaver
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Will attempt to find any Azure Functions (static async methods in static classes with 'FunctionNameAttribute'), and then augment them with IL instructions that call exception handling code if an exception gets thrown.
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Found Function Hello
+2>      Fody/AzureFunctionsV2.HttpExtensions:     - Corresponding compiler generated state machine: HttpExtensionsExamples.HttpExtensionFunctions/<Hello>d__2
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Found Function GetSecrets
+2>      Fody/AzureFunctionsV2.HttpExtensions:     - Corresponding compiler generated state machine: HttpExtensionsExamples.HttpExtensionFunctions/<GetSecrets>d__3
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Found Function MyWebhook
+2>      Fody/AzureFunctionsV2.HttpExtensions:     - Corresponding compiler generated state machine: HttpExtensionsExamples.HttpExtensionFunctions/<MyWebhook>d__4
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Found Function UserData
+2>      Fody/AzureFunctionsV2.HttpExtensions:     - Corresponding compiler generated state machine: HttpExtensionsExamples.HttpExtensionFunctions/<UserData>d__5
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Found Function Swagger
+2>      Fody/AzureFunctionsV2.HttpExtensions:     - Corresponding compiler generated state machine: HttpExtensionsExamples.HttpExtensionFunctions/<Swagger>d__6
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Discovery completed.
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Augmenting function 'Hello' with exception handling logic.
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Augmenting function 'GetSecrets' with exception handling logic.
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Augmenting function 'MyWebhook' with exception handling logic.
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Augmenting function 'UserData' with exception handling logic.
+2>      Fody/AzureFunctionsV2.HttpExtensions:   Augmenting function 'Swagger' with exception handling logic.
+2>      Fody/AzureFunctionsV2.HttpExtensions:   All methods processed.
+2>    Fody:   Finished Fody 115ms.
+```
+
+This can be useful for checking that the methods have been successfully processed.
+
+This explanation of course, is still a simplified version; in reality there's a bit more to it as we're touching the compiler generated code. The description of the [AsyncErrorHandler](https://github.com/Fody/AsyncErrorHandler) Fody AddIn explains it quite well. The process is almost the same, except we inject method calls to the beginning of a Function and we replace the SetException() call with the exception handler call and a SetResult() call after that.
